@@ -123,7 +123,7 @@ release version:
     git push origin main "v$VERSION"
     # The public repository receives the snapshot and the tag; the tag push
     # starts the release workflow there.
-    byt publish export --tag "v$VERSION" --push
+    byt publish export --tag "v$VERSION" --push -m "crisp $VERSION"
     echo "Release v$VERSION published; the release workflow starts on the tag."
 
 # Check release readiness
