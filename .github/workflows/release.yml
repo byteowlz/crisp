@@ -28,7 +28,7 @@ jobs:
         include:
           # macOS runner is arm64 and the crate enables Metal + Accelerate there.
           - target: aarch64-apple-darwin
-            os: macos-14
+            os: macos-latest
           # Linux release is CPU-only; CUDA needs a toolkit at build time
           # (`just install-cuda` from source).
           - target: x86_64-unknown-linux-gnu
