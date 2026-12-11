@@ -1,0 +1,50 @@
+[package]
+name = "crisp"
+version = "0.3.0"
+edition = "2021"
+description = "Pure-Rust local speech enhancement powered by Candle (Metal/CUDA/Accelerate/CPU)"
+license = "MIT"
+repository = "https://github.com/byteowlz/crisp"
+homepage = "https://github.com/byteowlz/crisp"
+documentation = "https://github.com/byteowlz/crisp#readme"
+readme = "README.md"
+keywords = ["speech", "enhancement", "denoise", "candle", "resemble"]
+categories = ["multimedia::audio", "command-line-utilities"]
+exclude = [".github/**"]
+
+[features]
+default = []
+metal = ["candle-core/metal", "candle-nn/metal"]
+accelerate = ["candle-core/accelerate", "candle-nn/accelerate"]
+cuda = ["candle-core/cuda", "candle-nn/cuda"]
+cudnn = ["cuda", "candle-core/cudnn", "candle-nn/cudnn"]
+mkl = ["candle-core/mkl", "candle-nn/mkl"]
+
+[dependencies]
+candle-core = "0.11.1"
+candle-nn = "0.11.1"
+clap = { version = "4", features = ["derive"] }
+config = { version = "0.15", default-features = false, features = ["toml"] }
+ebur128 = "0.1.11"
+flacenc = { version = "0.5.1", default-features = false }
+hound = "3.5.1"
+memmap2 = "0.9"
+rand = "0.9"
+rand_distr = "0.5"
+rustfft = "6.4.1"
+safetensors = "0.8.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11.3"
+symphonia = { version = "0.6.1", features = ["all"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+candle-core = { version = "0.11.1", features = ["metal", "accelerate"] }
+candle-nn = { version = "0.11.1", features = ["metal", "accelerate"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[bin]]
+name = "crisp"
+path = "src/main.rs"

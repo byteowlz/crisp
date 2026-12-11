@@ -1,0 +1,13 @@
+#:schema ./config.schema.json
+# CLI > explicitly selected config > environment > ./crisp.toml > this file.
+# Pure-Rust Candle engine (Metal/CUDA/Accelerate/CPU); no Python required.
+mode = "full"
+home = "~/tools/CrispVoice"  # legacy fallback; the HF cache is searched first
+# Resemble defaults: auto device, nfe64/midpoint, strength0.5, tau0.5, seed4931.
+# weights = "/path/to/enhancer_stage2"  # explicit wins over HF-cache discovery
+# device = "auto"
+# nfe = 64
+# strength = 0.5
+# tau = 0.5
+# seed = 4931
+# threads = 4
